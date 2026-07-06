@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo_Black, IBM_Plex_Mono, Public_Sans } from "next/font/google";
+import { InstallBanner } from "@/components/ui/install-banner";
 import "./globals.css";
 
 const archivoBlack = Archivo_Black({
@@ -22,6 +23,15 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Jota Ponto",
   description: "Registo de ponto",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Jota Ponto",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0F2F52",
 };
 
 export default function RootLayout({
@@ -36,6 +46,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-papel text-tinta font-sans">
         {children}
+        <InstallBanner />
       </body>
     </html>
   );

@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { campoClasses } from "@/components/ui/campo";
 import { criarLocal, removerLocal } from "./actions";
+import { UsarLocalizacaoButton } from "./usar-localizacao-button";
 
 export default async function LocaisPage() {
   const supabase = await createClient();
@@ -26,6 +27,7 @@ export default async function LocaisPage() {
           <label className="flex flex-col gap-1 text-sm text-tinta/70">
             Latitude
             <input
+              id="local-latitude"
               name="latitude"
               type="number"
               step="any"
@@ -36,6 +38,7 @@ export default async function LocaisPage() {
           <label className="flex flex-col gap-1 text-sm text-tinta/70">
             Longitude
             <input
+              id="local-longitude"
               name="longitude"
               type="number"
               step="any"
@@ -54,8 +57,16 @@ export default async function LocaisPage() {
               className={`w-28 ${campoClasses}`}
             />
           </label>
+          <UsarLocalizacaoButton
+            latitudeInputId="local-latitude"
+            longitudeInputId="local-longitude"
+          />
           <Button type="submit">Adicionar local</Button>
         </form>
+        <p className="mt-2 text-xs text-tinta/50">
+          Dica: para cadastrar rapidamente, esteja fisicamente no local de trabalho e clique em
+          &quot;Usar localização atual&quot; em vez de digitar as coordenadas manualmente.
+        </p>
       </Card>
 
       <Card className="overflow-x-auto">
