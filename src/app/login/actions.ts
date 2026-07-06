@@ -8,16 +8,24 @@ export async function login(formData: FormData) {
   const password = String(formData.get("password") ?? "");
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({
+  const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
   });
 
-  if (error) {
+  if (error || !data.user) {
     redirect(`/login?erro=${encodeURIComponent("Credenciais inválidas")}`);
   }
 
-  redirect("/ponto");
+  // Uma conta de admin que entre por aqui (em vez de /admin/login) vai
+  // direto para o painel, em vez de ser barrada por requireFuncionario.
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("papel")
+    .eq("id", data.user.id)
+    .single();
+
+  redirect(profile?.papel === "admin" ? "/admin" : "/ponto");
 }
 
 export async function logout() {
