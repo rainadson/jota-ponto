@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireFuncionario } from "@/lib/auth";
 import { temConsentimento } from "@/lib/consent";
@@ -62,11 +63,16 @@ export default async function PontoPage() {
           </p>
         )}
 
-        <form action={logout} className="mt-8">
-          <button type="submit" className="text-sm text-neutral-400 underline">
-            Sair
-          </button>
-        </form>
+        <div className="mt-8 flex items-center justify-center gap-4 text-sm">
+          <Link href="/ponto/extrato" className="text-neutral-500 underline">
+            Extrato de horas
+          </Link>
+          <form action={logout}>
+            <button type="submit" className="text-neutral-400 underline">
+              Sair
+            </button>
+          </form>
+        </div>
       </div>
     </main>
   );
