@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-azul-profundo: #0f2f52;
+  --color-azul-medio: #2e6da6;
+  --color-azul-lavado: #e4edf6;
+  --color-papel: #faf8f3;
+  --color-tinta: #16213a;
+  --color-carimbo-verde: #2f7a4f;
+  --color-carimbo-ambar: #b4790a;
+
+  --font-display: var(--font-archivo);
+  --font-sans: var(--font-public-sans);
+  --font-mono: var(--font-plex-mono);
+
+  --radius-card: 0.25rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Filete de azulejo: motivo geométrico repetido, usado só como tira fina de
+   detalhe (borda de cabeçalho, topo de cartão de login) — nunca como fundo
+   de página inteira. */
+.filete-azulejo {
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-azul-medio) 0,
+    var(--color-azul-medio) 3px,
+    var(--color-azul-lavado) 3px,
+    var(--color-azul-lavado) 6px
+  );
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes carimbo-bater {
+  0% {
+    opacity: 0;
+    transform: scale(1.4) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animar-carimbo {
+  animation: carimbo-bater 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animar-carimbo {
+    animation: none;
+  }
+}
+
+/* Perfuração de bilhete: fileira de "furos" no topo do cartão, na cor do
+   fundo por trás do cartão (--cor-furo, ajustável por página) — como um
+   bilhete de ponto destacável. */
+.borda-bilhete::before {
+  content: "";
+  display: block;
+  height: 10px;
+  background-image: radial-gradient(
+    circle at center,
+    var(--cor-furo, var(--color-papel)) 5px,
+    transparent 5.5px
+  );
+  background-size: 18px 10px;
+  background-position: 3px -5px;
+  background-repeat: repeat-x;
 }

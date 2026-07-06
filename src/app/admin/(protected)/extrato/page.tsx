@@ -2,6 +2,9 @@ import { createClient } from "@/lib/supabase/server";
 import { calcularExtratoMensal } from "@/lib/horas";
 import { limitesConsultaMes, parseMesParam } from "@/lib/mes";
 import { ExtratoTable } from "@/components/extrato-table";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { campoClasses } from "@/components/ui/campo";
 
 export default async function ExtratoAdminPage({
   searchParams,
@@ -36,50 +39,49 @@ export default async function ExtratoAdminPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold text-neutral-900">Extrato de horas</h1>
+      <h1 className="font-display text-lg tracking-wide text-azul-profundo">
+        EXTRATO DE HORAS
+      </h1>
 
-      <form className="flex flex-wrap items-end gap-3 rounded-lg bg-white p-4 shadow-sm">
-        <label className="flex flex-col gap-1 text-sm text-neutral-600">
-          Funcionário
-          <select
-            name="funcionario"
-            defaultValue={funcionarioId ?? ""}
-            required
-            className="rounded border border-neutral-300 px-2 py-1.5"
-          >
-            <option value="" disabled>
-              Selecione
-            </option>
-            {funcionarios?.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.nome}
+      <Card className="p-4">
+        <form className="flex flex-wrap items-end gap-3">
+          <label className="flex flex-col gap-1 text-sm text-tinta/70">
+            Funcionário
+            <select
+              name="funcionario"
+              defaultValue={funcionarioId ?? ""}
+              required
+              className={campoClasses}
+            >
+              <option value="" disabled>
+                Selecione
               </option>
-            ))}
-          </select>
-        </label>
+              {funcionarios?.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.nome}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label className="flex flex-col gap-1 text-sm text-neutral-600">
-          Mês de referência
-          <input
-            type="month"
-            name="mes"
-            defaultValue={mesValor}
-            className="rounded border border-neutral-300 px-2 py-1.5"
-          />
-        </label>
+          <label className="flex flex-col gap-1 text-sm text-tinta/70">
+            Mês de referência
+            <input
+              type="month"
+              name="mes"
+              defaultValue={mesValor}
+              className={campoClasses}
+            />
+          </label>
 
-        <button
-          type="submit"
-          className="rounded bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white"
-        >
-          Ver
-        </button>
-      </form>
+          <Button type="submit">Ver</Button>
+        </form>
+      </Card>
 
       {extrato ? (
         <ExtratoTable extrato={extrato} />
       ) : (
-        <p className="text-sm text-neutral-400">
+        <p className="text-sm text-tinta/40">
           Selecione um funcionário para ver o extrato.
         </p>
       )}

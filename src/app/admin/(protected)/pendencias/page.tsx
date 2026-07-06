@@ -1,4 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { campoClasses } from "@/components/ui/campo";
 import { lancarRegistoManual } from "./actions";
 
 const ROTULOS_TIPO: Record<string, string> = {
@@ -57,8 +61,10 @@ export default async function PendenciasPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold text-neutral-900">Pendências</h1>
-      <p className="text-sm text-neutral-500">
+      <h1 className="font-display text-lg tracking-wide text-azul-profundo">
+        PENDÊNCIAS
+      </h1>
+      <p className="text-sm text-tinta/60">
         Dias em que o funcionário só registou parte das batidas esperadas.
         Lance manualmente o registo em falta para corrigir.
       </p>
@@ -68,40 +74,30 @@ export default async function PendenciasPage() {
           const locais = locaisPorFuncionario.get(pendencia.funcionario_id) ?? [];
 
           return (
-            <div
-              key={pendencia.id}
-              className="flex flex-col gap-3 rounded-lg bg-white p-4 shadow-sm"
-            >
+            <Card key={pendencia.id} className="flex flex-col gap-3 p-4">
               <div className="flex items-center justify-between">
-                <span className="font-medium text-neutral-900">
+                <span className="font-medium text-tinta">
                   {pendencia.profiles?.nome} — {formatarData(pendencia.data)}
                 </span>
                 <div className="flex gap-1">
                   {pendencia.tipos_faltantes.map((tipo: string) => (
-                    <span
-                      key={tipo}
-                      className="rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-700"
-                    >
+                    <Badge key={tipo} tom="ambar">
                       {ROTULOS_TIPO[tipo] ?? tipo}
-                    </span>
+                    </Badge>
                   ))}
                 </div>
               </div>
 
               <form
                 action={lancarRegistoManual}
-                className="flex flex-wrap items-end gap-3 text-sm text-neutral-600"
+                className="flex flex-wrap items-end gap-3 text-sm text-tinta/70"
               >
                 <input type="hidden" name="funcionario_id" value={pendencia.funcionario_id} />
                 <input type="hidden" name="data" value={pendencia.data} />
 
                 <label className="flex flex-col gap-1">
                   Tipo em falta
-                  <select
-                    name="tipo"
-                    required
-                    className="rounded border border-neutral-300 px-2 py-1.5"
-                  >
+                  <select name="tipo" required className={campoClasses}>
                     {pendencia.tipos_faltantes.map((tipo: string) => (
                       <option key={tipo} value={tipo}>
                         {ROTULOS_TIPO[tipo] ?? tipo}
@@ -112,12 +108,7 @@ export default async function PendenciasPage() {
 
                 <label className="flex flex-col gap-1">
                   Hora
-                  <input
-                    type="time"
-                    name="hora"
-                    required
-                    className="rounded border border-neutral-300 px-2 py-1.5"
-                  />
+                  <input type="time" name="hora" required className={campoClasses} />
                 </label>
 
                 <label className="flex flex-col gap-1">
@@ -126,7 +117,7 @@ export default async function PendenciasPage() {
                     name="local_id"
                     required
                     defaultValue=""
-                    className="rounded border border-neutral-300 px-2 py-1.5"
+                    className={campoClasses}
                   >
                     <option value="" disabled>
                       Selecione
@@ -139,19 +130,14 @@ export default async function PendenciasPage() {
                   </select>
                 </label>
 
-                <button
-                  type="submit"
-                  className="rounded bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white"
-                >
-                  Lançar registo
-                </button>
+                <Button type="submit">Lançar registo</Button>
               </form>
-            </div>
+            </Card>
           );
         })}
 
         {pendencias?.length === 0 && (
-          <p className="text-center text-sm text-neutral-400">
+          <p className="text-center text-sm text-tinta/40">
             Nenhuma pendência no momento.
           </p>
         )}

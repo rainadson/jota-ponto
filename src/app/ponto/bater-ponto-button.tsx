@@ -3,13 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { TipoPonto } from "@/lib/types";
+import { StampMark } from "@/components/ui/stamp-mark";
 
 type Estado =
   | { status: "idle" }
   | { status: "localizando" }
   | { status: "enviando" }
   | { status: "erro"; mensagem: string }
-  | { status: "sucesso"; horario: string };
+  | { status: "sucesso"; horario: string; rotulo: string };
 
 function capturarLocalizacao(): Promise<GeolocationPosition> {
   return new Promise((resolve, reject) => {
@@ -79,6 +80,7 @@ export function BaterPontoButton({
 
       setEstado({
         status: "sucesso",
+        rotulo,
         horario: new Date(resultado.registado_em).toLocaleTimeString("pt-PT", {
           hour: "2-digit",
           minute: "2-digit",
@@ -94,11 +96,7 @@ export function BaterPontoButton({
   }
 
   if (estado.status === "sucesso") {
-    return (
-      <p className="rounded bg-green-50 px-4 py-3 text-sm text-green-700">
-        Ponto registado às {estado.horario}
-      </p>
-    );
+    return <StampMark rotulo={estado.rotulo} horario={estado.horario} />;
   }
 
   const carregando = estado.status === "localizando" || estado.status === "enviando";
@@ -108,7 +106,7 @@ export function BaterPontoButton({
       <button
         onClick={registarPonto}
         disabled={carregando}
-        className="rounded bg-neutral-900 px-6 py-4 text-lg font-medium text-white disabled:opacity-50"
+        className="rounded-card bg-azul-profundo px-6 py-4 text-lg font-semibold uppercase tracking-wide text-papel transition active:scale-[0.98] disabled:opacity-50"
       >
         {carregando
           ? estado.status === "localizando"
@@ -118,7 +116,7 @@ export function BaterPontoButton({
       </button>
 
       {estado.status === "erro" && (
-        <p className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p className="rounded-card bg-carimbo-ambar/10 px-3 py-2 text-sm text-carimbo-ambar">
           {estado.mensagem}
         </p>
       )}

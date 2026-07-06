@@ -4,6 +4,9 @@ import { createClient } from "@/lib/supabase/server";
 import { calcularExtratoMensal } from "@/lib/horas";
 import { limitesConsultaMes, parseMesParam } from "@/lib/mes";
 import { ExtratoTable } from "@/components/extrato-table";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { campoClasses } from "@/components/ui/campo";
 
 export default async function ExtratoFuncionarioPage({
   searchParams,
@@ -28,34 +31,31 @@ export default async function ExtratoFuncionarioPage({
   const mesValor = `${ano}-${String(mes).padStart(2, "0")}`;
 
   return (
-    <main className="min-h-dvh bg-neutral-50 px-4 py-6">
+    <main className="min-h-dvh bg-papel px-4 py-6">
       <div className="mx-auto flex max-w-2xl flex-col gap-6">
         <div className="flex items-center justify-between">
-          <h1 className="text-xl font-semibold text-neutral-900">
-            Extrato de horas
+          <h1 className="font-display text-lg tracking-wide text-azul-profundo">
+            EXTRATO DE HORAS
           </h1>
-          <Link href="/ponto" className="text-sm text-neutral-500 underline">
+          <Link href="/ponto" className="text-sm text-azul-medio underline underline-offset-2">
             Voltar
           </Link>
         </div>
 
-        <form className="flex items-end gap-3 rounded-lg bg-white p-4 shadow-sm">
-          <label className="flex flex-col gap-1 text-sm text-neutral-600">
-            Mês de referência
-            <input
-              type="month"
-              name="mes"
-              defaultValue={mesValor}
-              className="rounded border border-neutral-300 px-2 py-1.5"
-            />
-          </label>
-          <button
-            type="submit"
-            className="rounded bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white"
-          >
-            Ver
-          </button>
-        </form>
+        <Card className="flex items-end gap-3 p-4">
+          <form className="flex items-end gap-3">
+            <label className="flex flex-col gap-1 text-sm text-tinta/70">
+              Mês de referência
+              <input
+                type="month"
+                name="mes"
+                defaultValue={mesValor}
+                className={campoClasses}
+              />
+            </label>
+            <Button type="submit">Ver</Button>
+          </form>
+        </Card>
 
         <ExtratoTable extrato={extrato} />
       </div>

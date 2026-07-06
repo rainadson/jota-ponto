@@ -1,4 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { campoClasses } from "@/components/ui/campo";
 import {
   alternarAtivoFuncionario,
   atualizarLocaisFuncionario,
@@ -29,73 +32,59 @@ export default async function FuncionariosPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold text-neutral-900">Funcionários</h1>
+      <h1 className="font-display text-lg tracking-wide text-azul-profundo">
+        FUNCIONÁRIOS
+      </h1>
 
-      <form
-        action={criarFuncionario}
-        className="flex flex-col gap-3 rounded-lg bg-white p-4 shadow-sm"
-      >
-        <div className="flex flex-wrap gap-3">
-          <label className="flex flex-col gap-1 text-sm text-neutral-600">
-            Nome
-            <input
-              name="nome"
-              required
-              className="rounded border border-neutral-300 px-2 py-1.5"
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm text-neutral-600">
-            E-mail
-            <input
-              name="email"
-              type="email"
-              required
-              className="rounded border border-neutral-300 px-2 py-1.5"
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm text-neutral-600">
-            Senha inicial
-            <input
-              name="senha"
-              type="text"
-              minLength={6}
-              required
-              className="rounded border border-neutral-300 px-2 py-1.5"
-            />
-          </label>
-        </div>
-
-        <fieldset className="flex flex-col gap-1 text-sm text-neutral-600">
-          <legend className="mb-1">Locais permitidos</legend>
+      <Card className="p-4">
+        <form action={criarFuncionario} className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-3">
-            {locais?.map((local) => (
-              <label key={local.id} className="flex items-center gap-1.5">
-                <input type="checkbox" name="locais" value={local.id} />
-                {local.nome}
-              </label>
-            ))}
+            <label className="flex flex-col gap-1 text-sm text-tinta/70">
+              Nome
+              <input name="nome" required className={campoClasses} />
+            </label>
+            <label className="flex flex-col gap-1 text-sm text-tinta/70">
+              E-mail
+              <input name="email" type="email" required className={campoClasses} />
+            </label>
+            <label className="flex flex-col gap-1 text-sm text-tinta/70">
+              Senha inicial
+              <input
+                name="senha"
+                type="text"
+                minLength={6}
+                required
+                className={campoClasses}
+              />
+            </label>
           </div>
-        </fieldset>
 
-        <button
-          type="submit"
-          className="self-start rounded bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white"
-        >
-          Criar funcionário
-        </button>
-      </form>
+          <fieldset className="flex flex-col gap-1 text-sm text-tinta/70">
+            <legend className="mb-1">Locais permitidos</legend>
+            <div className="flex flex-wrap gap-3">
+              {locais?.map((local) => (
+                <label key={local.id} className="flex items-center gap-1.5">
+                  <input type="checkbox" name="locais" value={local.id} />
+                  {local.nome}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <Button type="submit" className="self-start">
+            Criar funcionário
+          </Button>
+        </form>
+      </Card>
 
       <div className="flex flex-col gap-4">
         {funcionarios?.map((funcionario) => (
-          <div
-            key={funcionario.id}
-            className="flex flex-col gap-3 rounded-lg bg-white p-4 shadow-sm"
-          >
+          <Card key={funcionario.id} className="flex flex-col gap-3 p-4">
             <div className="flex items-center justify-between">
-              <span className="font-medium text-neutral-900">
+              <span className="font-medium text-tinta">
                 {funcionario.nome}{" "}
                 {!funcionario.ativo && (
-                  <span className="text-xs font-normal text-red-500">
+                  <span className="text-xs font-normal text-carimbo-ambar">
                     (inativo)
                   </span>
                 )}
@@ -103,7 +92,10 @@ export default async function FuncionariosPage() {
               <form action={alternarAtivoFuncionario}>
                 <input type="hidden" name="funcionario_id" value={funcionario.id} />
                 <input type="hidden" name="ativo" value={String(funcionario.ativo)} />
-                <button type="submit" className="text-sm text-neutral-500 underline">
+                <button
+                  type="submit"
+                  className="text-sm text-azul-medio underline underline-offset-2"
+                >
                   {funcionario.ativo ? "Desativar" : "Ativar"}
                 </button>
               </form>
@@ -111,7 +103,7 @@ export default async function FuncionariosPage() {
 
             <form
               action={atualizarLocaisFuncionario}
-              className="flex flex-wrap items-center gap-3 text-sm text-neutral-600"
+              className="flex flex-wrap items-center gap-3 text-sm text-tinta/70"
             >
               <input type="hidden" name="funcionario_id" value={funcionario.id} />
               {locais?.map((local) => (
@@ -129,16 +121,16 @@ export default async function FuncionariosPage() {
               ))}
               <button
                 type="submit"
-                className="rounded border border-neutral-300 px-3 py-1 text-xs font-medium"
+                className="rounded-card border border-azul-profundo px-3 py-1 text-xs font-semibold uppercase tracking-wide text-azul-profundo hover:bg-azul-lavado"
               >
                 Guardar locais
               </button>
             </form>
-          </div>
+          </Card>
         ))}
 
         {funcionarios?.length === 0 && (
-          <p className="text-center text-sm text-neutral-400">
+          <p className="text-center text-sm text-tinta/40">
             Nenhum funcionário cadastrado.
           </p>
         )}

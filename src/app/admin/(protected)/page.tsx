@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { campoClasses } from "@/components/ui/campo";
 
 const ROTULOS_TIPO: Record<string, string> = {
   entrada: "Entrada",
@@ -65,95 +68,94 @@ export default async function AdminDashboardPage({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-neutral-900">
-          Registos de ponto
+        <h1 className="font-display text-lg tracking-wide text-azul-profundo">
+          REGISTOS DE PONTO
         </h1>
         <a
           href={`/api/admin/export${queryString ? `?${queryString}` : ""}`}
-          className="rounded border border-neutral-300 px-3 py-1.5 text-sm font-medium text-neutral-700"
+          className="rounded-card border border-azul-profundo px-3 py-1.5 text-sm font-semibold uppercase tracking-wide text-azul-profundo hover:bg-azul-lavado"
         >
           Exportar CSV
         </a>
       </div>
 
-      <form className="flex flex-wrap gap-3 rounded-lg bg-white p-4 shadow-sm">
-        <label className="flex flex-col gap-1 text-sm text-neutral-600">
-          Funcionário
-          <select
-            name="funcionario"
-            defaultValue={filtros.funcionario ?? ""}
-            className="rounded border border-neutral-300 px-2 py-1.5"
-          >
-            <option value="">Todos</option>
-            {funcionarios?.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.nome}
-              </option>
-            ))}
-          </select>
-        </label>
+      <Card className="p-4">
+        <form className="flex flex-wrap gap-3">
+          <label className="flex flex-col gap-1 text-sm text-tinta/70">
+            Funcionário
+            <select
+              name="funcionario"
+              defaultValue={filtros.funcionario ?? ""}
+              className={campoClasses}
+            >
+              <option value="">Todos</option>
+              {funcionarios?.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.nome}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label className="flex flex-col gap-1 text-sm text-neutral-600">
-          Local
-          <select
-            name="local"
-            defaultValue={filtros.local ?? ""}
-            className="rounded border border-neutral-300 px-2 py-1.5"
-          >
-            <option value="">Todos</option>
-            {locais?.map((l) => (
-              <option key={l.id} value={l.id}>
-                {l.nome}
-              </option>
-            ))}
-          </select>
-        </label>
+          <label className="flex flex-col gap-1 text-sm text-tinta/70">
+            Local
+            <select
+              name="local"
+              defaultValue={filtros.local ?? ""}
+              className={campoClasses}
+            >
+              <option value="">Todos</option>
+              {locais?.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.nome}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label className="flex flex-col gap-1 text-sm text-neutral-600">
-          De
-          <input
-            type="date"
-            name="de"
-            defaultValue={filtros.de ?? ""}
-            className="rounded border border-neutral-300 px-2 py-1.5"
-          />
-        </label>
+          <label className="flex flex-col gap-1 text-sm text-tinta/70">
+            De
+            <input
+              type="date"
+              name="de"
+              defaultValue={filtros.de ?? ""}
+              className={campoClasses}
+            />
+          </label>
 
-        <label className="flex flex-col gap-1 text-sm text-neutral-600">
-          Até
-          <input
-            type="date"
-            name="ate"
-            defaultValue={filtros.ate ?? ""}
-            className="rounded border border-neutral-300 px-2 py-1.5"
-          />
-        </label>
+          <label className="flex flex-col gap-1 text-sm text-tinta/70">
+            Até
+            <input
+              type="date"
+              name="ate"
+              defaultValue={filtros.ate ?? ""}
+              className={campoClasses}
+            />
+          </label>
 
-        <button
-          type="submit"
-          className="self-end rounded bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white"
-        >
-          Filtrar
-        </button>
-      </form>
+          <Button type="submit" className="self-end">
+            Filtrar
+          </Button>
+        </form>
+      </Card>
 
-      <div className="overflow-x-auto rounded-lg bg-white shadow-sm">
+      <Card className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b bg-neutral-50 text-neutral-500">
+          <thead className="border-b border-azul-profundo/10 bg-azul-lavado text-azul-profundo">
             <tr>
-              <th className="px-4 py-2">Funcionário</th>
-              <th className="px-4 py-2">Tipo</th>
-              <th className="px-4 py-2">Data/hora</th>
-              <th className="px-4 py-2">Local</th>
-              <th className="px-4 py-2">Localização</th>
+              <th className="px-4 py-2 font-semibold">Funcionário</th>
+              <th className="px-4 py-2 font-semibold">Tipo</th>
+              <th className="px-4 py-2 font-semibold">Data/hora</th>
+              <th className="px-4 py-2 font-semibold">Local</th>
+              <th className="px-4 py-2 font-semibold">Localização</th>
             </tr>
           </thead>
           <tbody>
             {registros?.map((registro) => (
-              <tr key={registro.id} className="border-b last:border-0">
+              <tr key={registro.id} className="border-b border-azul-profundo/5 last:border-0">
                 <td className="px-4 py-2">{registro.profiles?.nome}</td>
                 <td className="px-4 py-2">{ROTULOS_TIPO[registro.tipo]}</td>
-                <td className="px-4 py-2">
+                <td className="px-4 py-2 font-mono tabular-nums">
                   {new Date(registro.registado_em).toLocaleString("pt-PT")}
                 </td>
                 <td className="px-4 py-2">{registro.locais_trabalho?.nome}</td>
@@ -161,7 +163,7 @@ export default async function AdminDashboardPage({
                   <Link
                     href={`https://www.google.com/maps?q=${registro.latitude},${registro.longitude}`}
                     target="_blank"
-                    className="text-blue-600 underline"
+                    className="text-azul-medio underline underline-offset-2"
                   >
                     Ver mapa
                   </Link>
@@ -170,14 +172,14 @@ export default async function AdminDashboardPage({
             ))}
             {registros?.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-6 text-center text-neutral-400">
+                <td colSpan={5} className="px-4 py-6 text-center text-tinta/40">
                   Nenhum registo encontrado.
                 </td>
               </tr>
             )}
           </tbody>
         </table>
-      </div>
+      </Card>
     </div>
   );
 }
